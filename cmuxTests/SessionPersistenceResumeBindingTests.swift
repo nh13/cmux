@@ -256,6 +256,53 @@ import Testing
         #expect(startupInput.contains("/opt/company/bin/codex"), "\(startupInput)")
     }
 
+    @Test(arguments: [false, true])
+    func storedClaudeRestoreDoesNotPromoteCapturedPathToAccountBinding(hasBinding: Bool) throws {
+        let fileManager = FileManager.default
+        let root = fileManager.temporaryDirectory
+            .appendingPathComponent("cmux-restore-origin-\(UUID().uuidString)", isDirectory: true)
+        let binaryDirectory = root.appendingPathComponent("bin", isDirectory: true)
+        try fileManager.createDirectory(at: binaryDirectory, withIntermediateDirectories: true)
+        defer { try? fileManager.removeItem(at: root) }
+        let executable = binaryDirectory.appendingPathComponent("claude")
+        try Data("#!/bin/sh\nprintf path\n".utf8).write(to: executable)
+        try fileManager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
+        let sessionID = "a22293b7-bcef-4707-8439-2f538c8517a4"
+        let launch = try #require(AgentRestoreLaunch(kind: "claude", sessionID: sessionID))
+        let command = launch.applying(
+            toStoredCommand: "'/missing/version/bin/claude' '--resume' '\(sessionID)'"
+        )
+        let wrapper = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Resources/bin/cmux-claude-wrapper")
+        let binding = root.appendingPathComponent("missing-account-launcher").path
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", command]
+        process.environment = [
+            "HOME": root.path,
+            "PATH": "\(binaryDirectory.path):/usr/bin:/bin",
+            "CMUX_CLAUDE_WRAPPER_SHIM": wrapper.path,
+        ]
+        if hasBinding {
+            process.environment?["CMUX_CUSTOM_CLAUDE_PATH"] = binding
+        }
+        let output = Pipe()
+        let error = Pipe()
+        process.standardOutput = output
+        process.standardError = error
+        try process.run()
+        process.waitUntilExit()
+        let stdout = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        let stderr = String(decoding: error.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+
+        #expect(process.terminationStatus == (hasBinding ? 126 : 0))
+        #expect(stdout == (hasBinding ? "" : "path"))
+        #expect(stderr == (hasBinding
+            ? "Error: Claude binary path is not an executable file: \(binding)\nRepair the configured launcher path, then retry.\n"
+            : ""))
+    }
+
     @Test func decodingAgentHookBindingRewritesPersistedPATHManagedAgentExecutable() throws {
         let executablePath = Self.homeManagedExecutablePath(
             executableName: "claude",
