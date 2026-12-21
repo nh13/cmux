@@ -126,10 +126,27 @@ struct SubrouterClaudeRestoreRoutingTests {
         // The wrapper `sr` reaches through PATH still recognises an app-owned restore
         // and keeps launching the same Claude binary.
         #expect(invocation.environment["CMUX_AGENT_RESTORE_LAUNCH"] == "claude:\(sessionID)")
-        #expect(invocation.environment["CMUX_CUSTOM_CLAUDE_PATH"] == capturedClaude)
+        #expect(invocation.environment["CMUX_CLAUDE_RESTORE_EXECUTABLE_PATH"] == capturedClaude)
+        #expect(invocation.environment["CMUX_CUSTOM_CLAUDE_PATH"] == nil)
         #expect(invocation.environment["PATH"] == ambientEnvironment["PATH"])
         #expect(invocation.preflightInvocations.isEmpty)
         #expect(invocation.notices.isEmpty)
+    }
+
+    @Test func routedRestorePreservesAnExplicitLauncherBinding() throws {
+        let binding = "/private/account-launcher/claude"
+        var environment = routedLaunchEnvironment(
+            baseURL: localPoolBaseURL,
+            marker: marker,
+            launchBoundMarker: marker
+        )
+        environment["CMUX_CUSTOM_CLAUDE_PATH"] = binding
+        let invocation = try #require(plannerWithSubrouterOnPath().invocation(
+            for: resumeRequest(environment: environment),
+            ambientEnvironment: ambientEnvironment
+        ))
+        #expect(invocation.environment["CMUX_CUSTOM_CLAUDE_PATH"] == binding)
+        #expect(invocation.environment["CMUX_CLAUDE_RESTORE_EXECUTABLE_PATH"] == capturedClaude)
     }
 
     /// The 2026-09-27 failure: sessions launched with `sr claude proxy --account x`

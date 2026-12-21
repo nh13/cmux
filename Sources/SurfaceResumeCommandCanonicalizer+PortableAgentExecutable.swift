@@ -143,7 +143,7 @@ extension AgentRestoreLaunch {
             wrapperToken: wrapperToken,
             customExecutableEnvironment: executable == executableName
                 ? nil
-                : (customExecutablePathEnvironmentKey, executable),
+                : (capturedExecutablePathEnvironmentKey, executable),
             wrapInPortableShell: { portableWrapperShellCommand(posixCommand: $0) }
         )
         let routedWords = TerminalStartupWorkingDirectoryPrefix.shellWordRanges(routed)

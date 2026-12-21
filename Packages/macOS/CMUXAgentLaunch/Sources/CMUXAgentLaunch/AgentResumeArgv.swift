@@ -324,13 +324,13 @@ public struct AgentResumeArgv: Sendable, Equatable {
         return descriptor.portableShellCommand(posixCommand: joined)
     }
 
-    /// Returns the safe custom-executable environment needed by a managed wrapper.
+    /// Returns the safe captured-executable hint needed by a managed wrapper.
     ///
     /// - Parameters:
     ///   - kind: The managed agent kind.
     ///   - executablePath: The captured executable path, when available.
     ///   - arguments: The captured argv, including `argv[0]`.
-    /// - Returns: A single wrapper environment binding, or an empty dictionary
+    /// - Returns: A single wrapper environment hint, or an empty dictionary
     ///   when the capture uses the default executable name.
     public func managedWrapperCustomExecutableEnvironment(
         kind: String,
@@ -343,7 +343,7 @@ public struct AgentResumeArgv: Sendable, Equatable {
               !descriptor.isBareExecutable(executable) else {
             return [:]
         }
-        return [descriptor.customExecutablePathEnvironmentKey: executable]
+        return [descriptor.capturedExecutablePathEnvironmentKey: executable]
     }
 
     private func renderingManagedWrapperExecutable(

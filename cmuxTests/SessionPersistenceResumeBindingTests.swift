@@ -256,8 +256,11 @@ import Testing
         #expect(startupInput.contains("/opt/company/bin/codex"), "\(startupInput)")
     }
 
-    @Test(arguments: [false, true])
-    func storedClaudeRestoreDoesNotPromoteCapturedPathToAccountBinding(hasBinding: Bool) throws {
+    @Test(arguments: [false, true], [false, true])
+    func storedClaudeRestoreDoesNotPromoteCapturedPathToAccountBinding(
+        hasBinding: Bool,
+        usesStructuredCapture: Bool
+    ) throws {
         let fileManager = FileManager.default
         let root = fileManager.temporaryDirectory
             .appendingPathComponent("cmux-restore-origin-\(UUID().uuidString)", isDirectory: true)
@@ -269,13 +272,28 @@ import Testing
         try fileManager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
         let sessionID = "a22293b7-bcef-4707-8439-2f538c8517a4"
         let launch = try #require(AgentRestoreLaunch(kind: "claude", sessionID: sessionID))
-        let command = launch.applying(
-            toStoredCommand: "'/missing/version/bin/claude' '--resume' '\(sessionID)'"
-        )
+        let binding = root.appendingPathComponent("missing-account-launcher").path
+        let command: String
+        if usesStructuredCapture {
+            command = try #require(AgentResumeCommandBuilder.resumeShellCommand(
+                kind: .claude,
+                sessionId: sessionID,
+                launchCommand: AgentLaunchCommandSnapshot(
+                    executablePath: "/missing/version/bin/claude",
+                    arguments: ["/missing/version/bin/claude"],
+                    environment: hasBinding ? ["CMUX_CUSTOM_CLAUDE_PATH": binding] : nil
+                ),
+                workingDirectory: nil,
+                includeWorkingDirectoryPrefix: false
+            ))
+        } else {
+            command = launch.applying(
+                toStoredCommand: "'/missing/version/bin/claude' '--resume' '\(sessionID)'"
+            )
+        }
         let wrapper = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Resources/bin/cmux-claude-wrapper")
-        let binding = root.appendingPathComponent("missing-account-launcher").path
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/sh")
         process.arguments = ["-c", command]
