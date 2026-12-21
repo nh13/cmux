@@ -660,16 +660,15 @@ enum AgentResumeCommandBuilder {
         customRegistration: CmuxVaultAgentRegistration?
     ) -> [String] {
         var environment = launchCommand?.environment ?? [:]
-        if let managedProviderKind = managedProviderKind(
-            kind: kind,
-            customRegistration: customRegistration
-        ) {
-            environment.merge(AgentResumeArgv().managedWrapperCustomExecutableEnvironment(
-                kind: managedProviderKind,
+        let managedKind = managedProviderKind(kind: kind, customRegistration: customRegistration)
+        let capturedExecutableEnvironment = managedKind.map {
+            AgentResumeArgv().managedWrapperCustomExecutableEnvironment(
+                kind: $0,
                 executablePath: launchCommand?.executablePath,
                 arguments: launchCommand?.arguments ?? []
-            )) { _, wrapperValue in wrapperValue }
-        }
+            )
+        } ?? [:]
+        environment.merge(capturedExecutableEnvironment) { _, wrapperValue in wrapperValue }
         guard !environment.isEmpty else { return [] }
 
         var environmentParts: [String] = []
@@ -680,6 +679,10 @@ enum AgentResumeCommandBuilder {
             launcher: launchCommand?.launcher,
             arguments: launchCommand?.arguments ?? []
         )
+        if managedKind == "claude" {
+            // This hint belongs to the restore invocation, not its persisted environment.
+            selectedEnvironment.merge(capturedExecutableEnvironment) { _, hint in hint }
+        }
         // The managed-wrapper merge above records the absolute Codex executable
         // for wrapper routing, but a plain resume command already names that
         // executable directly. Only a path the launch itself captured (a routed

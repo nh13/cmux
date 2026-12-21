@@ -570,7 +570,7 @@ public struct AgentRestorePlanner: Sendable {
                 fallbackExecutable: request.launchCommand?.executablePath,
                 wrapperShim: wrapperShim
             ) {
-                environment[restoreLaunch.customExecutablePathEnvironmentKey] = capturedExecutable
+                environment[restoreLaunch.capturedExecutablePathEnvironmentKey] = capturedExecutable
             }
             environment["SUBROUTER_CODEX_BIN"] = wrapperShim
             environment["CMUX_AGENT_RESTORE_LAUNCH"] = restoreLaunch.authorizationEnvironmentValue
@@ -589,7 +589,7 @@ public struct AgentRestorePlanner: Sendable {
            let sessionIndex = routedPrefix.firstIndex(of: checkpointID),
            arguments.starts(with: routedPrefix.prefix(through: sessionIndex)) {
             if let capturedExecutable = normalized(request.launchCommand?.executablePath) {
-                environment[restoreLaunch.customExecutablePathEnvironmentKey] = capturedExecutable
+                environment[restoreLaunch.capturedExecutablePathEnvironmentKey] = capturedExecutable
             }
             environment["CMUX_AGENT_RESTORE_LAUNCH"] = restoreLaunch.authorizationEnvironmentValue
             return arguments
@@ -608,7 +608,7 @@ public struct AgentRestorePlanner: Sendable {
         )) { _, captured in captured }
         if first != restoreLaunch.executableName,
            (first as NSString).lastPathComponent == restoreLaunch.executableName {
-            environment[restoreLaunch.customExecutablePathEnvironmentKey] = first
+            environment[restoreLaunch.capturedExecutablePathEnvironmentKey] = first
         }
         environment["CMUX_AGENT_RESTORE_LAUNCH"] = restoreLaunch.authorizationEnvironmentValue
         let routedExecutable =

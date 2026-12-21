@@ -1,6 +1,258 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "terminal.claudeWrapper.error.unavailableExecutablePrefix": {
+      "comment": "Terminal wrapper error prefix followed by the literal configured executable path. Preserve trailing punctuation and spacing.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطأ: مسار برنامج Claude لا يشير إلى ملف قابل للتنفيذ: "
+          }
+        },
+        "bs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Greška: putanja do programa Claude ne vodi do izvršne datoteke: "
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fejl: stien til Claude peger ikke på en eksekverbar fil: "
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler: Der Pfad zu Claude verweist nicht auf eine ausführbare Datei: "
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: Claude binary path is not an executable file: "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: la ruta del programa Claude no corresponde a un archivo ejecutable: "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur : le chemin du programme Claude ne correspond pas à un fichier exécutable : "
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errore: il percorso del programma Claude non indica un file eseguibile: "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー: Claude バイナリのパスが実行可能なファイルを指していません: "
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កំហុស៖ ផ្លូវទៅកាន់កម្មវិធី Claude មិនមែនជាឯកសារដែលអាចដំណើរការបានទេ៖ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류: Claude 바이너리 경로가 실행 가능한 파일을 가리키지 않습니다: "
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feil: banen til Claude peker ikke til en kjørbar fil: "
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd: ścieżka programu Claude nie wskazuje pliku wykonywalnego: "
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erro: o caminho do programa Claude não aponta para um arquivo executável: "
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка: путь к Claude не указывает на исполняемый файл: "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ข้อผิดพลาด: พาธของ Claude ไม่ได้ชี้ไปยังไฟล์ที่เรียกใช้งานได้: "
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata: Claude programının yolu çalıştırılabilir bir dosyayı göstermiyor: "
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помилка: шлях до Claude не вказує на виконуваний файл: "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：Claude 程序路径未指向可执行文件："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "錯誤：Claude 程式路徑未指向可執行檔案："
+          }
+        }
+      }
+    },
+    "terminal.wrapper.error.repairLauncherPath": {
+      "comment": "Recovery instruction when an explicitly configured launcher cannot be executed.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصلح مسار برنامج التشغيل المضبوط، ثم أعد المحاولة."
+          }
+        },
+        "bs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ispravite podešenu putanju pokretača, pa pokušajte ponovo."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ret den konfigurerede sti til startprogrammet, og prøv igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korrigieren Sie den konfigurierten Starterpfad und versuchen Sie es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repair the configured launcher path, then retry."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrige la ruta configurada del lanzador y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigez le chemin du lanceur configuré, puis réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correggi il percorso del programma di avvio configurato, quindi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定されたランチャーのパスを修正してから、再試行してください。"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កែតម្រូវផ្លូវកម្មវិធីបើកដំណើរការដែលបានកំណត់ រួចសាកល្បងម្ដងទៀត។"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정된 실행 프로그램 경로를 수정한 후 다시 시도하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rett den konfigurerte banen til startprogrammet, og prøv igjen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popraw skonfigurowaną ścieżkę programu uruchamiającego i spróbuj ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrija o caminho configurado do inicializador e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исправьте настроенный путь к программе запуска и повторите попытку."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แก้ไขพาธของตัวเรียกใช้งานที่ตั้งค่าไว้ แล้วลองอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılandırılmış başlatıcı yolunu düzeltip yeniden deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виправте налаштований шлях до програми запуску та повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请修复配置的启动器路径，然后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請修正設定的啟動器路徑，然後重試。"
+          }
+        }
+      }
+    },
     "browser.omnibar.accessibilityLabel": {
       "extractionState": "manual",
       "localizations": {

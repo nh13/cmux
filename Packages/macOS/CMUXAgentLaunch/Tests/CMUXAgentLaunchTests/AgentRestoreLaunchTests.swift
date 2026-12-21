@@ -719,6 +719,53 @@ import Testing
         #expect(invocation.environment[SubrouterCodexResumeRouting.launchBoundEnvironmentKey] == nil)
     }
 
+    @Test(arguments: [false, true], [false, true])
+    func claudeRestoreKeepsExplicitBindingSeparateFromCapturedExecutable(
+        hasBinding: Bool,
+        usesPreparedArguments: Bool
+    ) throws {
+        let captured = "/old/version/bin/claude"
+        let binding = "/private/account-launcher/claude"
+        let request = AgentRestoreRequest(
+            mode: usesPreparedArguments ? .relaunchAgent : .resumeAgent,
+            kind: "claude",
+            checkpointID: sessionID,
+            source: "agent-hook",
+            workingDirectory: "/work",
+            environment: hasBinding ? ["CMUX_CUSTOM_CLAUDE_PATH": binding] : [:],
+            launchCommand: AgentLaunchCommand(
+                executablePath: captured,
+                arguments: [captured]
+            ),
+            preparedArguments: usesPreparedArguments ? [captured, "--resume", sessionID] : nil,
+            observedPermissionMode: nil
+        )
+        let invocation = try #require(AgentRestorePlanner(
+            isExecutableFile: { $0 == "/shim/claude" }
+        ).invocation(
+            for: request,
+            ambientEnvironment: ["CMUX_CLAUDE_WRAPPER_SHIM": "/shim/claude"]
+        ))
+
+        #expect(invocation.arguments.first == "/shim/claude")
+        #expect(
+            invocation.environment["CMUX_CLAUDE_RESTORE_EXECUTABLE_PATH"]
+                == captured
+        )
+        #expect(invocation.environment["CMUX_CUSTOM_CLAUDE_PATH"] == (hasBinding ? binding : nil))
+    }
+
+    @Test func capturedExecutableHintIsNotPersistedAsALauncherBinding() {
+        let selected = AgentLaunchEnvironmentPolicy().selectedEnvironment(
+            from: [
+                "CMUX_CUSTOM_CLAUDE_PATH": "/private/account-launcher/claude",
+                "CMUX_CLAUDE_RESTORE_EXECUTABLE_PATH": "/old/version/bin/claude",
+            ],
+            kind: "claude"
+        )
+        #expect(selected == ["CMUX_CUSTOM_CLAUDE_PATH": "/private/account-launcher/claude"])
+    }
+
     @Test func managedRestoreUsesCapturedExecutableWhenWrapperShimIsUnavailable() throws {
         let executable = "/opt/custom tools/codex"
         let request = AgentRestoreRequest(

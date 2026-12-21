@@ -78,6 +78,13 @@ struct ManagedAgentWrapperDescriptor: Equatable, Sendable {
         }
     }
 
+    /// Keeps captured paths separate from explicit bindings for the fail-closed wrapper.
+    var capturedExecutablePathEnvironmentKey: String {
+        kind == Self.claude.kind
+            ? "CMUX_CLAUDE_RESTORE_EXECUTABLE_PATH"
+            : customExecutablePathEnvironmentKey
+    }
+
     var wrapperShellExecutableToken: String {
         wrapperShellExecutableToken(fallbackExecutable: nil)
     }

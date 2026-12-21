@@ -53,9 +53,18 @@ public struct AgentRestoreLaunch: Sendable {
         wrapper.wrapperShimEnvironmentKey
     }
 
-    /// The environment key through which the wrapper preserves a captured executable.
+    /// The wrapper's custom executable selection key.
     public var customExecutablePathEnvironmentKey: String {
         wrapper.customExecutablePathEnvironmentKey
+    }
+
+    /// The environment key carrying a one-launch captured executable hint.
+    ///
+    /// The Claude wrapper may fall back from an unavailable hint without replacing
+    /// an explicit binding supplied through ``customExecutablePathEnvironmentKey``.
+    /// Other wrappers retain their existing custom-path transport.
+    public var capturedExecutablePathEnvironmentKey: String {
+        wrapper.capturedExecutablePathEnvironmentKey
     }
 
     /// The provider- and session-bound authorization value passed to the wrapper.
